@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.ApexGramPrefs;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -85,7 +85,7 @@ public class ApexGramSettingsActivity extends BaseFragment {
                 if (position == headerRow) {
                     ((HeaderCell) holder.itemView).setText("Asosiy funksiyalar");
                 } else if (position == ghostModeRow) {
-                    ((TextCheckCell) holder.itemView).setTextAndCheck("Ghost Mode (O'qildi belgisini yashirish)", BuildVars.ghostMode, false);
+                    ((TextCheckCell) holder.itemView).setTextAndCheck("Ghost Mode (O'qildi va online yashirish)", ApexGramPrefs.isGhostMode(), false);
                 }
             }
 
@@ -97,11 +97,12 @@ public class ApexGramSettingsActivity extends BaseFragment {
 
         listView.setOnItemClickListener((view, position) -> {
             if (position == ghostModeRow && view instanceof TextCheckCell) {
-                BuildVars.ghostMode = !BuildVars.ghostMode;
-                ((TextCheckCell) view).setChecked(BuildVars.ghostMode);
+                boolean nextState = !ApexGramPrefs.isGhostMode();
+                ApexGramPrefs.setGhostMode(nextState);
+                ((TextCheckCell) view).setChecked(nextState);
             }
         });
 
         return fragmentView;
     }
-                      }
+}
