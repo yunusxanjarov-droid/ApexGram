@@ -23,6 +23,8 @@ public class ApexGramSettingsActivity extends BaseFragment {
     private int rowCount;
     private int headerRow;
     private int ghostModeRow;
+    private int editHistoryRow;
+    private int visualPremiumRow;
 
     @Override
     public boolean onFragmentCreate() {
@@ -30,6 +32,8 @@ public class ApexGramSettingsActivity extends BaseFragment {
         rowCount = 0;
         headerRow = rowCount++;
         ghostModeRow = rowCount++;
+        editHistoryRow = rowCount++;
+        visualPremiumRow = rowCount++;
         return true;
     }
 
@@ -59,7 +63,8 @@ public class ApexGramSettingsActivity extends BaseFragment {
         listView.setAdapter(new RecyclerListView.SelectionAdapter() {
             @Override
             public boolean isEnabled(RecyclerView.ViewHolder holder) {
-                return holder.getAdapterPosition() == ghostModeRow;
+                int pos = holder.getAdapterPosition();
+                return pos == ghostModeRow || pos == editHistoryRow || pos == visualPremiumRow;
             }
 
             @Override
@@ -86,6 +91,10 @@ public class ApexGramSettingsActivity extends BaseFragment {
                     ((HeaderCell) holder.itemView).setText("Asosiy funksiyalar");
                 } else if (position == ghostModeRow) {
                     ((TextCheckCell) holder.itemView).setTextAndCheck("Ghost Mode (O'qildi va online yashirish)", ApexGramPrefs.isGhostMode(), false);
+                } else if (position == editHistoryRow) {
+                    ((TextCheckCell) holder.itemView).setTextAndCheck("Tahrirlangan xabar tarixi", ApexGramPrefs.isEditHistoryEnabled(), false);
+                } else if (position == visualPremiumRow) {
+                    ((TextCheckCell) holder.itemView).setTextAndCheck("Visual Premium (Vizual imkoniyatlar)", ApexGramPrefs.isVisualPremiumEnabled(), false);
                 }
             }
 
@@ -99,6 +108,14 @@ public class ApexGramSettingsActivity extends BaseFragment {
             if (position == ghostModeRow && view instanceof TextCheckCell) {
                 boolean nextState = !ApexGramPrefs.isGhostMode();
                 ApexGramPrefs.setGhostMode(nextState);
+                ((TextCheckCell) view).setChecked(nextState);
+            } else if (position == editHistoryRow && view instanceof TextCheckCell) {
+                boolean nextState = !ApexGramPrefs.isEditHistoryEnabled();
+                ApexGramPrefs.setEditHistoryEnabled(nextState);
+                ((TextCheckCell) view).setChecked(nextState);
+            } else if (position == visualPremiumRow && view instanceof TextCheckCell) {
+                boolean nextState = !ApexGramPrefs.isVisualPremiumEnabled();
+                ApexGramPrefs.setVisualPremiumEnabled(nextState);
                 ((TextCheckCell) view).setChecked(nextState);
             }
         });
