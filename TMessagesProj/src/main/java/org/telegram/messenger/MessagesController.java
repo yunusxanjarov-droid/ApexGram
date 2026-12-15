@@ -22132,7 +22132,12 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         switch (config.storiesEntities.get()) {
             case "premium":
-                return user != null && user.premium;
+    if (ApexGramPrefs.isVisualPremium()) {
+        return true;
+    }
+    return user != null && user.premium;
+
+                
             case "enabled":
                 return true;
             default:
