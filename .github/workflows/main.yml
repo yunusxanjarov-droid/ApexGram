@@ -20,6 +20,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
+        with:
+          ndk: 28.2.13676358
 
       - name: Configure API keys
         run: |
@@ -34,4 +36,3 @@ jobs:
         with:
           name: Telegram-APK
           path: TMessagesProj_App/build/outputs/apk/**/*.apk
-          
