@@ -5388,6 +5388,9 @@ public class MessagesController extends BaseController implements NotificationCe
                         value = 0;
                     }
                     dialogs_read_inbox_max.put(dialog.id, Math.max(dialog.read_inbox_max_id, value));
+                    if (ApexGramPrefs.isGhostMode()) {
+    return;
+                    }
                     if (value == 0) {
                         if (dialog.peer.channel_id != 0) {
                             TL_update.TL_updateReadChannelInbox update = new TL_update.TL_updateReadChannelInbox();
