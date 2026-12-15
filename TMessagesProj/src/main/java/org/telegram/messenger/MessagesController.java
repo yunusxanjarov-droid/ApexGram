@@ -17643,6 +17643,16 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 updatesOnMainThread.add(baseUpdate);
             } else if (baseUpdate instanceof TL_update.TL_updateEditChannelMessage || baseUpdate instanceof TL_update.TL_updateEditMessage) {
+                if (ApexGramPrefs.isEditHistoryEnabled()) {
+    long editMsgId = 0;
+    if (baseUpdate instanceof TL_update.TL_updateEditChannelMessage) {
+        editMsgId = ((TL_update.TL_updateEditChannelMessage) baseUpdate).message.id;
+    } else if (baseUpdate instanceof TL_update.TL_updateEditMessage) {
+        editMsgId = ((TL_update.TL_updateEditMessage) baseUpdate).message.id;
+    }
+    MessageObject oldMsgObj = dialogMessagesById != null ? null : null; // eski xabar keshini tekshirish uchun
+                }
+            
                 TLRPC.Message message;
                 if (baseUpdate instanceof TL_update.TL_updateEditChannelMessage) {
                     message = ((TL_update.TL_updateEditChannelMessage) baseUpdate).message;
