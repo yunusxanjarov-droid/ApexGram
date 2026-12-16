@@ -17650,7 +17650,8 @@ public class MessagesController extends BaseController implements NotificationCe
     } else if (baseUpdate instanceof TL_update.TL_updateEditMessage) {
         editMsgId = ((TL_update.TL_updateEditMessage) baseUpdate).message.id;
     }
-    MessageObject oldMsgObj = dialogMessagesById != null ? null : null; // eski xabar keshini tekshirish uchun
+     MessageObject oldMsgObj = null; // eski xabar keshini tekshirish uchun
+
                 }
             
                 TLRPC.Message message;
